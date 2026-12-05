@@ -1,18 +1,18 @@
 # next-expo-supabase-agent-harness
 
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/14727/baseline)](https://www.bestpractices.dev/projects/14727)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BhodiSea/next-expo-supabase-agent-harness/badge)](https://scorecard.dev/viewer/?uri=github.com/BhodiSea/next-expo-supabase-agent-harness)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cogvera-labs/next-expo-supabase-agent-harness/badge)](https://scorecard.dev/viewer/?uri=github.com/cogvera-labs/next-expo-supabase-agent-harness)
 
 A CLI that scaffolds a pnpm monorepo with a Next.js 16 web app and an Expo 57
 mobile app on one Supabase backend, plus Claude Code hooks and CI gates that
 block an agent turn or a merge until validation passes.
 
 ```sh
-npx --yes github:BhodiSea/next-expo-supabase-agent-harness init
+npx --yes github:cogvera-labs/next-expo-supabase-agent-harness init
 ```
 
 Pin a release by appending a tag, for example
-`github:BhodiSea/next-expo-supabase-agent-harness#v1.0.1`. Then, in the new
+`github:cogvera-labs/next-expo-supabase-agent-harness#v1.0.1`. Then, in the new
 directory:
 
 ```sh
@@ -151,8 +151,8 @@ counts the requirements of three further standards
 
 ## Contributing and feedback
 
-- Bugs and gate proposals: [open an issue](https://github.com/BhodiSea/next-expo-supabase-agent-harness/issues/new/choose)
-- Questions: [Discussions](https://github.com/BhodiSea/next-expo-supabase-agent-harness/discussions)
+- Bugs and gate proposals: [open an issue](https://github.com/cogvera-labs/next-expo-supabase-agent-harness/issues/new/choose)
+- Questions: [Discussions](https://github.com/cogvera-labs/next-expo-supabase-agent-harness/discussions)
 - Pull requests: read [CONTRIBUTING.md](CONTRIBUTING.md) first. It lists every check CI blocks on.
 - Vulnerabilities: report privately, as described in [SECURITY.md](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
