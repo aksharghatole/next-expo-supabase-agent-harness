@@ -151,6 +151,19 @@ test('rollback with no snapshot refuses loudly', () => {
   assert.notEqual(rollbackUpdate({ dir }), 0, 'nothing to roll back is an error, not a green no-op')
 })
 
+test('rollback removes a directory created at a path recorded as absent', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tpah-rb-absent-dir-'))
+  const candidate = 'tools/new-gate.mjs'
+  writeRollbackSnapshot({ targetDir: dir, manifest: { files: {} }, plan: [{ installPath: candidate }], from: '1.0.2', to: '1.0.3' })
+
+  // A failed or interrupted update can leave a directory where this path used to be absent.
+  const nested = join(dir, candidate, 'generated', 'file.txt')
+  mkdirSync(join(dir, candidate, 'generated'), { recursive: true })
+  writeFileSync(nested, 'partial update')
+
+  assert.equal(rollbackUpdate({ dir }), 0)
+  assert.equal(existsSync(join(dir, candidate)), false)
+})
 test('FAULT INJECTION: a mid-sweep write failure is fully reverted by rollback', async () => {
   const dir = initFixture()
   const aged = ageFixture(dir)
