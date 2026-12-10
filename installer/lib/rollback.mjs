@@ -176,7 +176,7 @@ export function rollbackUpdate(opts) {
       if (typeof state.mode === 'number') chmodSync(dest, state.mode)
       report.written.push(ip)
     } else if (existsSync(dest)) {
-      rmSync(dest, { force: true })
+      rmSync(dest, { recursive: true, force: true })
       report.written.push(`${ip} (removed — did not exist before the update)`)
     }
   }
